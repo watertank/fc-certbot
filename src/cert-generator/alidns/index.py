@@ -11,7 +11,7 @@ from alibabacloud_tea_util import models as util_models
 def get_domain_rr():
     tokens = os.environ["DEVS_DOMAIN"].split(".")
     del tokens[-2:]
-    if tokens[0] == "*":
+    if tokens and tokens[0] == "*":
         tokens.pop(0)
     tokens.insert(0, "_acme-challenge")
     return ".".join(tokens)
